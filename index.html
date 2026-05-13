@@ -34,12 +34,22 @@
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: #2c250b url('fondo1.png') center/cover no-repeat;
+            background: #2c250b;
             display: flex;
             justify-content: center; 
             align-items: center;
             cursor: pointer;
             transition: opacity 0.8s ease;
+        }
+
+        /* Fondo de la portada corregido para iOS */
+        #portada-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('fondo1.png') center/cover no-repeat;
+            opacity: 0.6;
+            z-index: -1;
         }
 
         .envelope {
@@ -68,17 +78,16 @@
 
         #portada-wrapper.open .flap { transform: rotateX(160deg); }
 
-        /* --- SECCIONES RESPONSIVAS (CORRECCIÓN PIXELADO) --- */
+        /* --- SECCIONES CON FIX PARA PIXELADO EN IOS --- */
         section {
             width: 100%;
             padding: 60px 20px;
             position: relative;
         }
 
-        .section-bg-1 {
-            /* Se quita fixed por defecto para evitar desenfoque en móviles */
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
-                        url('fondo1.png') center/cover no-repeat;
+        .section-bg-1, .section-bg-5 {
+            position: relative;
+            width: 100%;
             min-height: 100vh;
             min-height: calc(var(--vh, 1vh) * 100);
             display: flex;
@@ -86,19 +95,35 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            image-rendering: -webkit-optimize-contrast; /* Mejora nitidez en iOS */
+            overflow: hidden;
         }
 
-        .section-bg-5 {
-            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
-                        url('fondo5.png') center/cover no-repeat;
-            width: 100%;
-            image-rendering: -webkit-optimize-contrast;
+        /* El truco del ::before para evitar el desenfoque */
+        .section-bg-1::before, .section-bg-5::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            z-index: -1;
+            /* Forzar renderizado de alta calidad en iOS */
+            transform: translateZ(0);
+            -webkit-transform: translateZ(0);
+            will-change: transform;
         }
 
-        /* Solo activamos el efecto fixed en pantallas grandes (Escritorio) */
+        .section-bg-1::before {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('fondo1.png');
+        }
+
+        .section-bg-5::before {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('fondo5.png');
+        }
+
+        /* Solo activamos el efecto fixed en Escritorio (iOS no lo soporta bien con cover) */
         @media (min-width: 1025px) {
-            .section-bg-1, .section-bg-5 {
+            .section-bg-1::before, .section-bg-5::before {
                 background-attachment: fixed;
             }
         }
@@ -111,6 +136,7 @@
             color: white;
             text-shadow: var(--sombra-fuerte);
             margin-bottom: 10px;
+            position: relative;
         }
 
         .nombre-container h1 {
@@ -119,6 +145,7 @@
             color: white; 
             text-shadow: 2px 4px 15px rgba(0,0,0,0.6);
             line-height: 1;
+            position: relative;
         }
 
         .frase-inicial {
@@ -133,6 +160,7 @@
             border-radius: 15px;
             backdrop-filter: blur(5px);
             -webkit-backdrop-filter: blur(5px);
+            position: relative;
         }
 
         /* --- TARJETAS --- */
@@ -145,6 +173,7 @@
             border-radius: 20px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.15);
             border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
         }
 
         .titulo-seccion {
@@ -253,7 +282,7 @@
                     <h3 style="font-family: 'Great Vibes'; font-size: 2.2rem;">Elena Villarreal</h3>
                 </div>
 
-                <div style="margin-top: 30px; text-align: center;">
+                <div style="margin-top: 30px; text-align: center; position: relative;">
                     <p style="color:white; text-shadow: 1px 1px 5px rgba(0,0,0,0.8); font-weight: bold; letter-spacing: 2px; font-size: 0.9rem;">FALTAN:</p>
                     <div class="countdown-container">
                         <div class="time-box"><span id="days">00</span><small>Días</small></div>
