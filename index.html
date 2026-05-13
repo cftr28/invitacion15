@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     
     <title>💌 Mis XV Años: Mía Valentina</title>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
@@ -26,9 +26,10 @@
             overflow-x: hidden;
             background-color: #fdf8f2;
             width: 100%;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* --- PORTADA ADAPTADA --- */
+        /* --- PORTADA --- */
         #portada-wrapper {
             position: fixed;
             inset: 0;
@@ -43,7 +44,7 @@
 
         .envelope {
             position: relative;
-            width: 280px; /* Un poco más grande para mejor respuesta táctil */
+            width: 280px;
             height: 180px;
             background: var(--oro-metalico);
             border-radius: 0 0 10px 10px;
@@ -67,30 +68,42 @@
 
         #portada-wrapper.open .flap { transform: rotateX(160deg); }
 
-        /* --- SECCIONES RESPONSIVAS --- */
+        /* --- SECCIONES RESPONSIVAS (CORRECCIÓN PIXELADO) --- */
         section {
             width: 100%;
             padding: 60px 20px;
-            overflow: hidden;
+            position: relative;
         }
 
         .section-bg-1 {
-            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('fondo1.png') center/cover no-repeat fixed;
-            min-height: 100vh; /* Para navegadores modernos */
-            min-height: calc(var(--vh, 1vh) * 100); /* Fix para móviles */
+            /* Se quita fixed por defecto para evitar desenfoque en móviles */
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('fondo1.png') center/cover no-repeat;
+            min-height: 100vh;
+            min-height: calc(var(--vh, 1vh) * 100);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
+            image-rendering: -webkit-optimize-contrast; /* Mejora nitidez en iOS */
         }
 
         .section-bg-5 {
-            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('fondo5.png') center/cover no-repeat fixed;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('fondo5.png') center/cover no-repeat;
             width: 100%;
+            image-rendering: -webkit-optimize-contrast;
         }
 
-        /* --- TEXTOS AJUSTABLES --- */
+        /* Solo activamos el efecto fixed en pantallas grandes (Escritorio) */
+        @media (min-width: 1025px) {
+            .section-bg-1, .section-bg-5 {
+                background-attachment: fixed;
+            }
+        }
+
+        /* --- TEXTOS --- */
         .fecha-top {
             font-weight: 600;
             letter-spacing: 4px;
@@ -119,9 +132,10 @@
             padding: 20px;
             border-radius: 15px;
             backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
         }
 
-        /* --- TARJETAS OPTIMIZADAS --- */
+        /* --- TARJETAS --- */
         .card-info {
             width: 100%;
             max-width: 350px;
@@ -139,6 +153,7 @@
             color: white;
             text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
             margin-bottom: 25px;
+            text-align: center;
         }
 
         /* --- BOTONES --- */
@@ -167,7 +182,7 @@
         .btn-wsap { background: #25d366; }
 
         /* CONTADOR */
-        .countdown-container { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+        .countdown-container { display: flex; justify-content: center; gap: 8px; margin-top: 20px; text-align: center;}
         .time-box { 
             background: var(--oro-metalico); 
             color: #2c250b; 
@@ -189,7 +204,6 @@
 
         @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-        /* Media Query para pantallas muy pequeñas */
         @media (max-width: 350px) {
             .countdown-container { gap: 5px; }
             .time-box { padding: 8px 2px; }
@@ -232,14 +246,14 @@
 
         <div class="section-bg-5">
             <section>
-                <div class="card-info">
+                <div class="card-info" style="text-align: center;">
                     <p style="letter-spacing: 1px; font-size: 0.8rem; font-weight: 600; color: var(--oro-oscuro); margin-bottom: 15px;">CON LA BENDICIÓN DE MIS PADRES</p>
                     <h3 style="font-family: 'Great Vibes'; font-size: 2.2rem;">Ricardo Morales</h3>
                     <div style="font-family: 'Great Vibes'; font-size: 1.8rem; opacity: 0.5; margin: 5px 0;">y</div>
                     <h3 style="font-family: 'Great Vibes'; font-size: 2.2rem;">Elena Villarreal</h3>
                 </div>
 
-                <div style="margin-top: 30px;">
+                <div style="margin-top: 30px; text-align: center;">
                     <p style="color:white; text-shadow: 1px 1px 5px rgba(0,0,0,0.8); font-weight: bold; letter-spacing: 2px; font-size: 0.9rem;">FALTAN:</p>
                     <div class="countdown-container">
                         <div class="time-box"><span id="days">00</span><small>Días</small></div>
@@ -252,14 +266,14 @@
 
             <section>
                 <h2 class="titulo-seccion">Ubicación</h2>
-                <div class="card-info">
+                <div class="card-info" style="text-align: center;">
                     <i class="fa-solid fa-church" style="color: var(--oro-oscuro); font-size: 2.2rem; margin-bottom: 10px;"></i>
                     <h3 style="font-family: 'Great Vibes'; font-size: 2.2rem;">Ceremonia</h3>
                     <p style="font-size: 1rem; margin: 10px 0;"><strong>Iglesia Católica Cristo Rey</strong><br>19:00 Horas</p>
                     <a href="URL_MISA" target="_blank" class="btn btn-oro">Ver Mapa</a>
                 </div>
 
-                <div class="card-info">
+                <div class="card-info" style="text-align: center;">
                     <i class="fa-solid fa-glass-cheers" style="color: var(--oro-oscuro); font-size: 2.2rem; margin-bottom: 10px;"></i>
                     <h3 style="font-family: 'Great Vibes'; font-size: 2.2rem;">Recepción</h3>
                     <p style="font-size: 1rem; margin: 10px 0;"><strong>Salón "EL DETALLE"</strong><br>20:30 Horas</p>
@@ -269,7 +283,7 @@
 
             <section>
                 <h2 class="titulo-seccion">Momentos</h2>
-                <div class="card-info">
+                <div class="card-info" style="text-align: center;">
                     <p style="margin-bottom: 20px; font-weight: 500; font-size: 1rem;">¡Ayúdame a capturar cada momento y a armar el mejor playlist!</p>
                     <a href="URL_ALBUM" target="_blank" class="btn btn-insta"><i class="fa-solid fa-camera"></i> Subir Fotos</a>
                     <a href="https://wa.me/593900000000?text=Sugerencia de canción: " target="_blank" class="btn btn-music"><i class="fa-solid fa-music"></i> Sugerir Canción</a>
@@ -278,7 +292,7 @@
 
             <section style="padding-bottom: 100px;">
                 <h2 class="titulo-seccion">Asistencia</h2>
-                <div class="card-info" style="border: 2px solid #25d366;">
+                <div class="card-info" style="border: 2px solid #25d366; text-align: center;">
                     <p style="margin-bottom: 20px; line-height: 1.5; font-size: 1rem;">Tu presencia es mi mejor regalo. Por favor confirma antes del 10 de abril.</p>
                     <a href="https://wa.me/593900000000?text=¡Hola! Confirmo mi asistencia para los XV de Mía." target="_blank" class="btn btn-wsap">
                         <i class="fa-brands fa-whatsapp"></i> CONFIRMAR AQUÍ
@@ -289,9 +303,13 @@
     </div>
 
     <script>
-        // Fix para el alto en navegadores móviles (evita que la barra de navegación tape contenido)
-        const vh = window.innerHeight * 0.01;
-        document.documentElement.style.setProperty('--vh', `${vh}px`);
+        // Fix para el alto real en móviles
+        function setVh() {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+        setVh();
+        window.addEventListener('resize', setVh);
 
         const audio = document.getElementById('miMusica');
         const musicIcon = document.getElementById('music-icon');
@@ -299,7 +317,6 @@
 
         function abrirInvitacion() {
             wrapper.classList.add('open');
-            // Intentar reproducir música
             audio.play().catch(e => console.log("Interacción requerida"));
             
             setTimeout(() => {
@@ -324,7 +341,7 @@
             else { audio.pause(); musicIcon.className = 'fa-solid fa-play'; }
         }
 
-        // Contador optimizado
+        // Contador
         const target = new Date("April 18, 2026 19:00:00").getTime();
         function update() {
             const now = new Date().getTime();
