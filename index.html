@@ -104,19 +104,22 @@
         .bg-fondo5::before { background-image: url('fondo5.png'); }
 
         /* --- CONTENEDORES TRANSPARENTES COMPACTOS --- */
-        .card-info {
-            width: 100%;
-            max-width: 310px; /* Más estrecho */
-            margin: 10px auto; 
-            background: var(--glass);
-            padding: 20px 15px; /* Más compacto */
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
-            color: white; /* Texto blanco para resaltar en cristal */
-        }
+       .card-info {
+    width: 100%;
+    max-width: 310px;
+    margin: 10px auto; 
+    /* Cambiamos el fondo a totalmente transparente */
+    background: transparent; 
+    padding: 20px 15px;
+    border-radius: 15px;
+    /* Eliminamos los filtros de desenfoque para que se vea nítida la foto */
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    /* Dejamos un borde muy sutil si lo deseas, o cámbialo a 'none' para quitarlo */
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8); /* Sombra al texto para que se lea bien sobre la foto */
+}
 
         .fecha-top {
             font-weight: 800; letter-spacing: 4px; font-size: 1rem; color: white;
